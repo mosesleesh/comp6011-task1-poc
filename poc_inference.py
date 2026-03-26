@@ -105,3 +105,39 @@ plt.suptitle('Proof-of-Concept: Proposed Perception Pipeline', fontsize=13)
 plt.tight_layout()
 plt.savefig(OUT_PATH, dpi=150, bbox_inches='tight')
 print(f"Done. Saved to {OUT_PATH}")
+
+# ------------------------------------------------------------------ #
+# Timing: measure per-frame inference speed                           #
+# ------------------------------------------------------------------ #
+import time
+
+print("\nMeasuring pipeline FPS (5 runs on first image)...")
+times = []
+for _ in range(5):
+    t0 = time.time()
+    inference_model(seg_model, IMG_PATHS[0])
+    depth_model.infer_image(cv2.imread(IMG_PATHS[0]))
+    yolo_model(IMG_PATHS[0], device=DEVICE, conf=0.3, verbose=False)
+    times.append(time.time() - t0)
+
+avg_ms = sum(times) / len(times) * 1000
+avg_fps = 1000 / avg_ms
+print(f"Average per-frame time: {avg_ms:.1f} ms → {avg_fps:.1f} FPS")
+                                                                                                                                                                   
+# ------------------------------------------------------------------ #                                                                                               
+# Timing: measure per-frame inference speed                           #                                                                                              
+# ------------------------------------------------------------------ #                                                                                               
+import time                                                                    
+                                                                                                                                                                   
+print("\nMeasuring pipeline FPS (5 runs on first image)...")                                                                                                         
+times = []                                                                     
+for _ in range(5):                                                                                                                                                   
+  t0 = time.time()                                                                                                                                               
+  inference_model(seg_model, IMG_PATHS[0])                                   
+  depth_model.infer_image(cv2.imread(IMG_PATHS[0]))                                                                                                                
+  yolo_model(IMG_PATHS[0], device=DEVICE, conf=0.3, verbose=False)                                                                                                 
+  times.append(time.time() - t0)                                                                                                                                   
+                                                                                                                                                                   
+avg_ms = sum(times) / len(times) * 1000                                                                                                                              
+avg_fps = 1000 / avg_ms                                                                                                                                            
+print(f"Average per-frame time: {avg_ms:.1f} ms → {avg_fps:.1f} FPS")                                                                                                
